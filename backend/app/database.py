@@ -17,6 +17,7 @@ def get_db():
         db.close()
 
 # 数据库模型基类 ,主要是保留一些数据表的基本字段,如主键ID,创建时间,更新时间等
+# 所有数据库模型都需要继承自这个类,这样创建的表结构会自动携带这几个字段
 class Base(DeclarativeBase):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True, comment="主键ID")
     create_time: Mapped[datetime] = mapped_column(DateTime, default=datetime.now, comment="创建时间")
